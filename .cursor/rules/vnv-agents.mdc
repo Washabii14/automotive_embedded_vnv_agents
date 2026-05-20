@@ -1,0 +1,23 @@
+---
+description: Automotive V&V agents — align with VS Code Copilot on Windows
+globs:
+  - "**/*.rst"
+  - "**/testspecs/**/*.md"
+  - "prompts/**"
+alwaysApply: true
+---
+
+# V&V agents (Cursor dev — mirror of Copilot)
+
+This repo targets **GitHub Copilot on VS Code (Windows)**. Prompts in `prompts/agents/` are the single source of truth.
+
+- SysRS / SRS: `.rst` — see `sysrs.instructions.md`, `srs.instructions.md`, `prompts/shared/rst-requirements-conventions.md`
+- Test specs: `.md` under `testspecs/` — see `testspec.instructions.md`
+
+When the user asks for an agent by ID or phase, open the matching file under `prompts/agents/` and follow it.
+
+Apply `prompts/shared/evidence-rules.md`: cite requirement IDs; never invent traces.
+
+For testability reviews use agents **12** (SysRS) and **14** (SRS). For test specs use **31** (draft) and **32** (coverage).
+
+Optional CLI before analysis: `python3 tools/trace_coverage.py -r <srs.rst> -t <testspec.md>`

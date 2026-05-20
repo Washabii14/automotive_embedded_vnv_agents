@@ -1,0 +1,17 @@
+{
+  "files.eol": "\n",
+  "editor.formatOnSave": false,
+  "python.defaultInterpreterPath": "python",
+  "restructuredtext.linter.disabled": false,
+  "[restructuredtext]": {
+    "editor.wordBasedSuggestions": "off"
+  },
+  "[markdown]": {
+    "editor.wordWrap": "on"
+  },
+  "files.associations": {
+    "**/testspecs/**/*.md": "markdown"
+  },
+  "vnv.projectDocRoot": "${workspaceFolder}/../doc",
+  "vnv.testspecRoot": "${workspaceFolder}/../testspecs"
+}

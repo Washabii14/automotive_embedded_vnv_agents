@@ -1,0 +1,63 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "V&V: Extract RST requirement IDs",
+      "type": "shell",
+      "command": "py",
+      "args": [
+        "-3",
+        "${workspaceFolder}/tools/extract_rst_ids.py",
+        "${file}"
+      ],
+      "windows": {
+        "command": "py",
+        "args": ["-3", "${workspaceFolder}/tools/extract_rst_ids.py", "${file}"]
+      },
+      "osx": {
+        "command": "python3",
+        "args": ["${workspaceFolder}/tools/extract_rst_ids.py", "${file}"]
+      },
+      "linux": {
+        "command": "python3",
+        "args": ["${workspaceFolder}/tools/extract_rst_ids.py", "${file}"]
+      },
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "V&V: Trace coverage (SRS.rst + testspec.md)",
+      "type": "shell",
+      "command": "py",
+      "args": [
+        "-3",
+        "${workspaceFolder}/tools/trace_coverage.py",
+        "--requirements",
+        "${input:srsRst}",
+        "--testspec",
+        "${input:testspecMd}"
+      ],
+      "windows": { "command": "py" },
+      "osx": { "command": "python3", "args": ["${workspaceFolder}/tools/trace_coverage.py", "--requirements", "${input:srsRst}", "--testspec", "${input:testspecMd}"] },
+      "linux": { "command": "python3", "args": ["${workspaceFolder}/tools/trace_coverage.py", "--requirements", "${input:srsRst}", "--testspec", "${input:testspecMd}"] },
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "srsRst",
+      "type": "promptString",
+      "description": "Path to SRS .rst file",
+      "default": "../doc/srs/feature.rst"
+    },
+    {
+      "id": "testspecMd",
+      "type": "promptString",
+      "description": "Path to test spec .md file",
+      "default": "../testspecs/feature.md"
+    }
+  ]
+}
